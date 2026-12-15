@@ -62,27 +62,28 @@ export const siteConfig = {
     { name: "YouTube", href: "https://youtube.com/", icon: "youtube" },
   ] as const,
 
+  /** Hero slides. Each has a 16:9 desktop crop and a 4:5 mobile crop. */
   heroSlides: [
     {
-      eyebrow: "New Collection",
       title: "Unveil Your Beauty",
       text: "Richly pigmented palettes crafted for skin that glows from within.",
       cta: { label: "Shop Palettes", href: "/shop/eyeshadow-palettes" },
       image: "/images/hero/hero-1.webp",
+      imageMobile: "/images/hero/hero-1-m.webp",
     },
     {
-      eyebrow: "Flawless Base",
-      title: "Weightless. Luminous. Yours.",
+      title: "A Flawless Canvas",
       text: "Mousse base, loose powder and wet cake for a finish that lasts all day.",
       cta: { label: "Shop Base", href: "/shop/mousse-base" },
       image: "/images/hero/hero-2.webp",
+      imageMobile: "/images/hero/hero-2-m.webp",
     },
     {
-      eyebrow: "Yaswa Academy",
       title: "Learn the Art of Beauty",
       text: "Professional makeup and hair courses taught in our Karachi studio.",
       cta: { label: "View Courses", href: "/courses" },
       image: "/images/hero/hero-3.webp",
+      imageMobile: "/images/hero/hero-3-m.webp",
     },
   ],
 
@@ -91,7 +92,7 @@ export const siteConfig = {
     { title: "100% Authentic", text: "Quality-checked formulas", icon: "shield" },
     { title: "Cash on Delivery", text: "Pay when it arrives", icon: "cash" },
     { title: "Karachi Store", text: "Try before you buy", icon: "store" },
-    { title: "Expert Support", text: "Shade advice on WhatsApp", icon: "chat" },
+    { title: "Shade Experts", text: "Advice on WhatsApp", icon: "chat" },
   ] as const,
 
   counters: [

@@ -1,0 +1,531 @@
+{
+  "$comment": "Placeholder photos (CC0 / public domain, via Openverse: StockSnap and rawpixel). Ids ending in 'z' are a zoomed close-up crop of that photo. Run `npm run photos` to rebuild public/images from this file. Real photography replaces these files (same names) or, later, comes from the CMS.",
+  "sources": {
+    "A003": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/HT0IEUFSBY.jpg",
+      "credit": "https://stocksnap.io/photo/woman-skin-HT0IEUFSBY"
+    },
+    "A004": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/K00RNBNJGC.jpg",
+      "credit": "https://stocksnap.io/photo/makeup-brush-K00RNBNJGC"
+    },
+    "A009": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/AOLBB3P8AH.jpg",
+      "credit": "https://stocksnap.io/photo/woman-makeup-AOLBB3P8AH"
+    },
+    "A010": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/OWEFBCWPTH.jpg",
+      "credit": "https://stocksnap.io/photo/beauty-skincare-OWEFBCWPTH"
+    },
+    "A011": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/I8SLDUOMYC.jpg",
+      "credit": "https://stocksnap.io/photo/makeup-products-I8SLDUOMYC"
+    },
+    "A013": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/2TI5VODVVW.jpg",
+      "credit": "https://stocksnap.io/photo/makeup-brush-2TI5VODVVW"
+    },
+    "A014": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/DLWMP0HB4Y.jpg",
+      "credit": "https://stocksnap.io/photo/makeup-brush-DLWMP0HB4Y"
+    },
+    "A015": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/9PV3EN4MKG.jpg",
+      "credit": "https://stocksnap.io/photo/brush-makeup-9PV3EN4MKG"
+    },
+    "A016": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/KRF1GA5BP6.jpg",
+      "credit": "https://stocksnap.io/photo/brush-makeup-KRF1GA5BP6"
+    },
+    "A017": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/L7CBSFA42B.jpg",
+      "credit": "https://stocksnap.io/photo/woman-skin-L7CBSFA42B"
+    },
+    "A019": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/TNAA2L3GTI.jpg",
+      "credit": "https://stocksnap.io/photo/face-makeup-TNAA2L3GTI"
+    },
+    "A020": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/OGBFDCHPEZ.jpg",
+      "credit": "https://stocksnap.io/photo/beautiful-beauty-OGBFDCHPEZ"
+    },
+    "A021": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/KVJUCEE9JY.jpg",
+      "credit": "https://stocksnap.io/photo/girl-autumn-KVJUCEE9JY"
+    },
+    "A023": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/YBOYPMWIOE.jpg",
+      "credit": "https://stocksnap.io/photo/woman-above-YBOYPMWIOE"
+    },
+    "A025": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/QLAKLZ0LML.jpg",
+      "credit": "https://stocksnap.io/photo/woman-skin-QLAKLZ0LML"
+    },
+    "A034": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/X9BSFHEWPL.jpg",
+      "credit": "https://stocksnap.io/photo/woman-skin-X9BSFHEWPL"
+    },
+    "A038": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/OGMJFZVCP3.jpg",
+      "credit": "https://stocksnap.io/photo/makeup-pack-OGMJFZVCP3"
+    },
+    "A040": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/LRSAT4NCLS.jpg",
+      "credit": "https://stocksnap.io/photo/beauty-skincare-LRSAT4NCLS"
+    },
+    "A045": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/0QND9YJPHK.jpg",
+      "credit": "https://stocksnap.io/photo/beautiful-bright-0QND9YJPHK"
+    },
+    "A047": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/W55QEDBEXB.jpg",
+      "credit": "https://stocksnap.io/photo/brush-makeup-W55QEDBEXB"
+    },
+    "A048": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/MLJXK2FAUO.jpg",
+      "credit": "https://stocksnap.io/photo/beauty-skincare-MLJXK2FAUO"
+    },
+    "A051": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/6E5ZAMCKC4.jpg",
+      "credit": "https://stocksnap.io/photo/beautiful-bright-6E5ZAMCKC4"
+    },
+    "A054": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/T58IMMOHDU.jpg",
+      "credit": "https://stocksnap.io/photo/beauty-products-T58IMMOHDU"
+    },
+    "A055": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/WUXZFEXNIW.jpg",
+      "credit": "https://stocksnap.io/photo/woman-skin-WUXZFEXNIW"
+    },
+    "A059": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/2XXA0XX9G0.jpg",
+      "credit": "https://stocksnap.io/photo/woman-makeup-2XXA0XX9G0"
+    },
+    "A067": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/CC9TYE8VJY.jpg",
+      "credit": "https://stocksnap.io/photo/beauty-skincare-CC9TYE8VJY"
+    },
+    "A070": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/MKGGIJ360Q.jpg",
+      "credit": "https://stocksnap.io/photo/beauty-makeup-MKGGIJ360Q"
+    },
+    "A071": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/4D181PL4BO.jpg",
+      "credit": "https://stocksnap.io/photo/girl-woman-4D181PL4BO"
+    },
+    "A072": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/G40JKFC5I5.jpg",
+      "credit": "https://stocksnap.io/photo/makeup-people-G40JKFC5I5"
+    },
+    "A074": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/VTD0ZZ6HOV.jpg",
+      "credit": "https://stocksnap.io/photo/woman-skin-VTD0ZZ6HOV"
+    },
+    "A075": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/5A5JLDXM4R.jpg",
+      "credit": "https://stocksnap.io/photo/aromatherapy-spa-5A5JLDXM4R"
+    },
+    "A077": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/49SXMSQI48.jpg",
+      "credit": "https://stocksnap.io/photo/makeup-kit-49SXMSQI48"
+    },
+    "A080": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/ETWN6UD9US.jpg",
+      "credit": "https://stocksnap.io/photo/woman-skin-ETWN6UD9US"
+    },
+    "A083": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/JDXGDT9LUM.jpg",
+      "credit": "https://stocksnap.io/photo/woman-makeup-JDXGDT9LUM"
+    },
+    "A085": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/RQV7KR0AAW.jpg",
+      "credit": "https://stocksnap.io/photo/beautiful-bright-RQV7KR0AAW"
+    },
+    "A088": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/SSSLXNZ1RQ.jpg",
+      "credit": "https://stocksnap.io/photo/makeup-beauty-SSSLXNZ1RQ"
+    },
+    "A089": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/FXNCQS1ZDO.jpg",
+      "credit": "https://stocksnap.io/photo/woman-skin-FXNCQS1ZDO"
+    },
+    "A090": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/3WMJWQPS9L.jpg",
+      "credit": "https://stocksnap.io/photo/smiling-woman-3WMJWQPS9L"
+    },
+    "A092": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/IJSBS0EFPO.jpg",
+      "credit": "https://stocksnap.io/photo/makeup-brush-IJSBS0EFPO"
+    },
+    "A093": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/GZAJOCOQCW.jpg",
+      "credit": "https://stocksnap.io/photo/cosmetics-care-GZAJOCOQCW"
+    },
+    "A095": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/IFZYBOIWQ4.jpg",
+      "credit": "https://stocksnap.io/photo/beauty-skincare-IFZYBOIWQ4"
+    },
+    "A096": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/34MSYVUYS0.jpg",
+      "credit": "https://stocksnap.io/photo/beauty-makeup-34MSYVUYS0"
+    },
+    "A098": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/KOGR7JW66X.jpg",
+      "credit": "https://stocksnap.io/photo/makeup-brush-KOGR7JW66X"
+    },
+    "A102": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/8GLBROK819.jpg",
+      "credit": "https://stocksnap.io/photo/woman-skin-8GLBROK819"
+    },
+    "A105": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/J5SNYQ3FQK.jpg",
+      "credit": "https://stocksnap.io/photo/cosmetics-makeup-J5SNYQ3FQK"
+    },
+    "A107": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/BSXHIPGGHI.jpg",
+      "credit": "https://stocksnap.io/photo/beauty-skincare-BSXHIPGGHI"
+    },
+    "A112": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/WGC5ZHQ09T.jpg",
+      "credit": "https://stocksnap.io/photo/makeup-people-WGC5ZHQ09T"
+    },
+    "A114": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/NAQDACNUFE.jpg",
+      "credit": "https://stocksnap.io/photo/smiling-woman-NAQDACNUFE"
+    },
+    "A116": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/FIP1AN4O4U.jpg",
+      "credit": "https://stocksnap.io/photo/woman-skin-FIP1AN4O4U"
+    },
+    "A119": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/YWGBUF1QKI.jpg",
+      "credit": "https://stocksnap.io/photo/essentialoil-cosmeticoil-YWGBUF1QKI"
+    },
+    "A120": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/P1KLMCNBPU.jpg",
+      "credit": "https://stocksnap.io/photo/beauty-woman-P1KLMCNBPU"
+    },
+    "A124": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/0VSOU0YJF6.jpg",
+      "credit": "https://stocksnap.io/photo/makeup-artist-0VSOU0YJF6"
+    },
+    "A125": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/ZD257KAS8U.jpg",
+      "credit": "https://stocksnap.io/photo/woman-skin-ZD257KAS8U"
+    },
+    "A127": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/PBIACLTCLJ.jpg",
+      "credit": "https://stocksnap.io/photo/beauty-skincare-PBIACLTCLJ"
+    },
+    "A128": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/WKY5NXTZDU.jpg",
+      "credit": "https://stocksnap.io/photo/woman-skin-WKY5NXTZDU"
+    },
+    "A130": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/JF6DZWDDO3.jpg",
+      "credit": "https://stocksnap.io/photo/woman-skin-JF6DZWDDO3"
+    },
+    "A133": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/HIZNJOUVSY.jpg",
+      "credit": "https://stocksnap.io/photo/woman-skin-HIZNJOUVSY"
+    },
+    "B002": {
+      "url": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9zdGF0aWMvaW1hZ2Uvd2Vic2l0ZS8yMDIyLTA0L2xyL2ZyZXllX3NoYWRvd19tYWtldXBfZXllLWltYWdlLWt5YmJva3Q5LmpwZw.jpg",
+      "credit": "https://www.rawpixel.com/image/6025447/eye-shadow-palette-free-public-domain-cc0-image"
+    },
+    "B006": {
+      "url": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHgxNDUyMjI1LWltYWdlLWt3dnh2Z21qLmpwZw.jpg",
+      "credit": "https://www.rawpixel.com/image/5923430/photo-image-public-domain-beauty-free"
+    },
+    "B007": {
+      "url": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHgxMzQ5MjA1LWltYWdlLWt3eXFsZjBnLmpwZw.jpg",
+      "credit": "https://www.rawpixel.com/image/5958228/free-public-domain-cc0-photo"
+    },
+    "B009": {
+      "url": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHg1NjkwMDEtaW1hZ2Uta3d2eG5xejEuanBn.jpg",
+      "credit": "https://www.rawpixel.com/image/5922518/photo-image-background-public-domain-red"
+    },
+    "B010": {
+      "url": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA1L2ZyZXllX3NoYWRvd190cmVuZF9jb2xvci1pbWFnZS1reWJkdTNqai5qcGc.jpg",
+      "credit": "https://www.rawpixel.com/image/6038623/bronzer-palette-free-public-domain-cc0-image"
+    },
+    "B020": {
+      "url": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTA0L2JzMTA3Ny1pbWFnZS5qcGc.jpg",
+      "credit": "https://www.rawpixel.com/image/11515764/photo-image-medicine-public-domain-table"
+    },
+    "B023": {
+      "url": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9zdGF0aWMvaW1hZ2Uvd2Vic2l0ZS8yMDIyLTA0L2xyL2lzMTU1MDctaW1hZ2Uta3d2d3Y1enIuanBn.jpg",
+      "credit": "https://www.rawpixel.com/image/5917345/image-public-domain-brush-mirror"
+    },
+    "B033": {
+      "url": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHg4MTEwMTItaW1hZ2Uta3d5b2ZmbmEuanBn.jpg",
+      "credit": "https://www.rawpixel.com/image/5944151/free-public-domain-cc0-photo"
+    },
+    "B044": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/EQWEFZVPZL.jpg",
+      "credit": "https://stocksnap.io/photo/smiling-woman-EQWEFZVPZL"
+    },
+    "B051": {
+      "url": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTA0L2JzMjM4LWltYWdlLmpwZw.jpg",
+      "credit": "https://www.rawpixel.com/image/11515788/bottles-beard-oil-blank-label"
+    },
+    "B052": {
+      "url": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHg3MzgxNjAtaW1hZ2Uta3d5b29nbHUuanBn.jpg",
+      "credit": "https://www.rawpixel.com/image/5945833/free-public-domain-cc0-photo"
+    },
+    "B053": {
+      "url": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9zdGF0aWMvaW1hZ2Uvd2Vic2l0ZS8yMDIyLTA0L2xyL2JzMTA4MC1pbWFnZS1rd3Z4NXBxcC5qcGc.jpg",
+      "credit": "https://www.rawpixel.com/image/5919429/close-bottle-beard-oil"
+    },
+    "B057": {
+      "url": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTA0L2JzMjMzLWltYWdlLmpwZw.jpg",
+      "credit": "https://www.rawpixel.com/image/11515770/dropper-bottle-blank-retro-label"
+    },
+    "B059": {
+      "url": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTA0L2JzMjI2LWltYWdlLmpwZw.jpg",
+      "credit": "https://www.rawpixel.com/image/11524368/back-side-beard-oil-bottle"
+    },
+    "B060": {
+      "url": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvZnJlYXRfdmluZWdhcl9vaWxfZm9vZC1pbWFnZS1reWJkc29yNC5qcGc.jpg",
+      "credit": "https://www.rawpixel.com/image/6038235/oilive-oil-bottles-free-public-domain-cc0-photo"
+    },
+    "B061": {
+      "url": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHg2NjMyMTAtaW1hZ2Uta3d5b3dmaGUuanBn.jpg",
+      "credit": "https://www.rawpixel.com/image/5947486/free-public-domain-cc0-photo"
+    },
+    "B062": {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/TP4QZRQ123.jpg",
+      "credit": "https://stocksnap.io/photo/smiling-woman-TP4QZRQ123"
+    },
+    "B068": {
+      "url": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA1L3B4MTExODg4My1pbWFnZS1rd3Z5b2E3My5qcGc.jpg",
+      "credit": "https://www.rawpixel.com/image/5924982/eye-shadow-palette-free-public-domain-cc0-photo"
+    },
+    "B077": {
+      "url": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvZnJmb29kX29saXZlX29pbF9saXF1aWRfMC1pbWFnZS1reWJkbXZ4eC5qcGc.jpg",
+      "credit": "https://www.rawpixel.com/image/6037430/photo-image-public-domain-free-olive"
+    }
+  },
+  "products": {
+    "golden-hour-eyeshadow-palette": [
+      "A038",
+      "A047",
+      "A072",
+      "B010"
+    ],
+    "noir-velvet-eyeshadow-palette": [
+      "B002",
+      "A096",
+      "A112",
+      "B068"
+    ],
+    "rose-mehndi-eyeshadow-palette": [
+      "A088",
+      "B061",
+      "A124",
+      "A088z"
+    ],
+    "desert-bloom-eyeshadow-palette": [
+      "A077",
+      "B006",
+      "A083",
+      "A077z"
+    ],
+    "champagne-glow-highlighter-palette": [
+      "A016",
+      "A004",
+      "A080",
+      "A016z"
+    ],
+    "moonlit-pearl-highlighter-palette": [
+      "A004",
+      "A016",
+      "A090",
+      "A004z"
+    ],
+    "silk-veil-mousse-base": [
+      "B007",
+      "A054",
+      "A010",
+      "B007z"
+    ],
+    "dewy-cloud-mousse-base": [
+      "A054",
+      "A105",
+      "A120",
+      "A054z"
+    ],
+    "velvet-set-loose-powder": [
+      "A105",
+      "A014",
+      "A003",
+      "A105z"
+    ],
+    "luminous-silk-loose-powder": [
+      "A092",
+      "A013",
+      "A127",
+      "A092z"
+    ],
+    "pro-finish-wet-cake": [
+      "A015",
+      "A098",
+      "A009",
+      "A015z"
+    ],
+    "satin-wet-cake-duo": [
+      "B023",
+      "A098",
+      "A034",
+      "B023z"
+    ],
+    "liquid-gold-skin-shiner": [
+      "B057",
+      "B051",
+      "A067",
+      "B057z"
+    ],
+    "bronze-silk-skin-shiner": [
+      "B059",
+      "A119",
+      "A040",
+      "B059z"
+    ],
+    "graphic-muse-cake-liner-palette": [
+      "A070",
+      "B009",
+      "A072",
+      "A070z"
+    ],
+    "classic-kohl-cake-liner-duo": [
+      "A011",
+      "A070",
+      "A071",
+      "A011z"
+    ],
+    "saffron-radiance-serum": [
+      "B051",
+      "B057",
+      "A093",
+      "A095"
+    ],
+    "rose-petal-gel-cleanser": [
+      "B033",
+      "A075",
+      "A133",
+      "B033z"
+    ],
+    "velvet-night-repair-cream": [
+      "A102",
+      "A089",
+      "A116",
+      "A125"
+    ],
+    "gold-dust-prep-primer": [
+      "B020",
+      "B053",
+      "A048",
+      "B020z"
+    ],
+    "hydra-mist-setting-spray": [
+      "A075",
+      "A119",
+      "A017",
+      "A075z"
+    ],
+    "argan-gold-hair-elixir": [
+      "A119",
+      "B077",
+      "A045",
+      "B044"
+    ],
+    "keratin-silk-hair-mask": [
+      "A025",
+      "B062",
+      "A114",
+      "A130"
+    ],
+    "amla-and-bhringraj-hair-oil": [
+      "B077",
+      "B060",
+      "A020",
+      "B077z"
+    ],
+    "heat-shield-styling-spray": [
+      "B053",
+      "B059",
+      "A085",
+      "B053z"
+    ],
+    "silk-bond-shampoo": [
+      "B052",
+      "B033",
+      "A021",
+      "B052z"
+    ],
+    "professional-makeup-artistry-course": [
+      "A124",
+      "A098",
+      "A059",
+      "A112"
+    ],
+    "bridal-makeup-masterclass": [
+      "A072",
+      "A023",
+      "A124",
+      "A083"
+    ],
+    "hair-styling-essentials-course": [
+      "A045",
+      "A020",
+      "A021",
+      "A051"
+    ],
+    "self-makeup-online-workshop": [
+      "A009",
+      "A003",
+      "A128",
+      "A019"
+    ]
+  },
+  "categories": {
+    "color-cosmetics": "A011",
+    "eyeshadow-palettes": "A038",
+    "highlighter-palettes": "A016",
+    "mousse-base": "B007",
+    "loose-powder": "A105",
+    "wet-cake": "A015",
+    "skin-shiner": "B057",
+    "cake-liner-palettes": "A070",
+    "skincare": "A075",
+    "hair-products": "B077",
+    "courses": "A124"
+  },
+  "banners": {
+    "hero-1": "A093",
+    "hero-2": "A077",
+    "hero-3": "A124",
+    "offer-palettes": "A096",
+    "offer-skincare": "A089",
+    "courses": "A098",
+    "shop-the-look": "A072",
+    "page-header": "A011",
+    "about": "A112",
+    "story": "A059"
+  },
+  "blog": {
+    "cover-1": "A047",
+    "cover-2": "A114",
+    "cover-3": "A020",
+    "cover-4": "A124"
+  },
+  "testimonials": [
+    "A003",
+    "A010",
+    "A055",
+    "A074",
+    "A080",
+    "A107",
+    "A120"
+  ]
+}

@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "placeholders": "node scripts/generate-placeholders.mts"
+    "photos": "node scripts/seed-photos.mts",
+    "icons": "node scripts/generate-icons.mts"
   },
   "dependencies": {
     "clsx": "^2.1.1",

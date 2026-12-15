@@ -1,53 +1,36 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Category } from "@/data/types";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 
-/** Category tiles: round image frames with a rotating gold ring on hover. */
+/**
+ * "Main categories": round photo tiles on a tinted band. Phones swipe a
+ * single row; desktop wraps into centred rows.
+ */
 export function CategoryGrid({ categories }: { categories: Category[] }) {
-  const tiles = categories.filter((c) => c.slug !== "color-cosmetics");
   return (
-    <section className="container-x py-20 lg:py-28" aria-labelledby="cat-title">
-      <SectionHeading
-        id="cat-title"
-        eyebrow="Shop by category"
-        title={
-          <>
-            Every shade of <em className="text-gold-gradient">you</em>
-          </>
-        }
-        align="center"
-      />
-      <ul className="grid grid-cols-3 gap-x-4 gap-y-10 sm:grid-cols-4 lg:grid-cols-5 lg:gap-x-8">
-        {tiles.map((c, i) => (
-          <li key={c.slug} data-reveal data-reveal-delay={String((i % 5) * 0.04)}>
-            <Link href={c.slug === "courses" ? "/courses" : `/shop/${c.slug}`} className="group block text-center">
-              <span className="relative mx-auto block aspect-square w-full max-w-[200px]">
-                <span className="absolute inset-0 rounded-full border border-gold/25 transition-transform duration-700 group-hover:scale-105" />
-                <span
-                  className="absolute -inset-1 rounded-full opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-                  style={{
-                    background: "conic-gradient(from 0deg, transparent, #C8A27C, transparent 40%)",
-                    WebkitMask: "radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px))",
-                    mask: "radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px))",
-                    animation: "spin 3s linear infinite",
-                  }}
-                  aria-hidden
+    <section className="bg-cream py-9 lg:py-11" aria-labelledby="cat-title">
+      <h2 id="cat-title" className="h-store-center text-center">
+        Main categories
+      </h2>
+      <ul className="scrollbar-none mt-7 flex snap-x gap-3 overflow-x-auto px-4 pb-1 lg:mx-auto lg:mt-12 lg:max-w-[1300px] lg:flex-wrap lg:justify-center lg:gap-x-11 lg:gap-y-6 lg:overflow-visible">
+        {categories.map((c) => (
+          <li key={c.slug} className="shrink-0 snap-start">
+            <Link
+              href={c.slug === "courses" ? "/courses" : `/shop/${c.slug}`}
+              className="group flex w-[82px] flex-col items-center text-center lg:w-[112px]"
+            >
+              <span className="relative block h-[72px] w-[72px] overflow-hidden rounded-full border-2 border-espresso bg-white lg:h-[100px] lg:w-[100px]">
+                <Image
+                  src={c.image}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 100px, 72px"
+                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
                 />
-                <span className="absolute inset-2 overflow-hidden rounded-full">
-                  <Image
-                    src={c.image}
-                    alt=""
-                    fill
-                    sizes="(min-width: 1024px) 200px, 30vw"
-                    className="object-cover transition-transform duration-[1.2s] ease-[var(--ease-luxe)] group-hover:scale-115"
-                  />
-                </span>
               </span>
-              <span className="mt-4 block font-display text-base text-ivory transition-colors group-hover:text-gold sm:text-lg">
+              <span className="mt-3 text-[0.8rem] leading-tight text-ivory group-hover:text-gold-deep lg:text-[0.86rem]">
                 {c.name}
               </span>
-              <span className="mt-1 hidden text-[0.68rem] uppercase tracking-[0.2em] text-mute sm:block">{c.blurb}</span>
             </Link>
           </li>
         ))}

@@ -18,8 +18,8 @@ export function MobileBottomNav() {
 
   const tab = (active: boolean) =>
     cn(
-      "flex flex-1 flex-col items-center justify-center gap-1 py-2 text-[0.62rem] uppercase tracking-[0.14em] transition-colors",
-      active ? "text-gold" : "text-ivory/70",
+      "flex min-h-14 flex-1 flex-col items-center justify-center gap-1 py-2 text-[0.68rem] transition-colors",
+      active ? "text-gold-deep" : "text-ivory",
     );
 
   const links: { href: string; label: string; icon: IconName }[] = [
@@ -30,7 +30,7 @@ export function MobileBottomNav() {
   return (
     <nav
       aria-label="Quick"
-      className="fixed inset-x-0 bottom-0 bg-ink/95 z-40 border-t border-gold/15 pb-[env(safe-area-inset-bottom)] lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-6px_16px_-12px_rgb(31_27_23/0.35)] backdrop-blur lg:hidden"
     >
       <div className="flex">
         {links.map((l) => (
@@ -47,7 +47,7 @@ export function MobileBottomNav() {
           <span className="relative">
             <Icon name="bag" size={20} />
             {count > 0 && (
-              <span className="absolute -right-2.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-gold px-1 text-[0.58rem] font-semibold text-ink">
+              <span className="absolute -right-2.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-gold-deep px-1 text-[0.58rem] font-semibold text-white">
                 {count}
               </span>
             )}

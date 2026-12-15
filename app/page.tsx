@@ -1,24 +1,24 @@
-import { getCategories, getProduct, getProductsByCategories } from "@/lib/catalog";
+import Link from "next/link";
+import { getCategories, getProducts, getProductsByCategories } from "@/lib/catalog";
 import { toCards } from "@/lib/cards";
 import { getPosts } from "@/lib/blog";
+import { looks, occasions } from "@/data/looks";
 import { HeroSlider } from "@/components/home/HeroSlider";
 import { UspStrip } from "@/components/home/UspStrip";
 import { CategoryGrid } from "@/components/home/CategoryGrid";
 import { ProductRail } from "@/components/home/ProductRail";
 import { StoryTimeline } from "@/components/home/StoryTimeline";
-import { ShopTheLook, type LookItem } from "@/components/home/ShopTheLook";
+import { LookGenerator, type LookCard } from "@/components/home/LookGenerator";
 import { Counters } from "@/components/home/Counters";
-import { Marquee } from "@/components/home/Marquee";
-import { OfferBanners } from "@/components/home/OfferBanners";
 import { CoursesBanner } from "@/components/home/CoursesBanner";
 import { WhyYaswa } from "@/components/home/WhyYaswa";
 import { Testimonials } from "@/components/home/Testimonials";
 import { BlogCard } from "@/components/blog/BlogCard";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export default async function HomePage() {
-  const [categories, palettes, base, skincare, hair, posts] = await Promise.all([
+  const [categories, all, palettes, base, skincare, hair, posts] = await Promise.all([
     getCategories(),
+    getProducts(),
     getProductsByCategories(["eyeshadow-palettes", "highlighter-palettes", "cake-liner-palettes"]),
     getProductsByCategories(["mousse-base", "loose-powder", "wet-cake", "skin-shiner"]),
     getProductsByCategories(["skincare"]),
@@ -26,93 +26,92 @@ export default async function HomePage() {
     getPosts(),
   ]);
 
-  const lookSlugs: [string, number, number][] = [
-    ["champagne-glow-highlighter-palette", 62, 30],
-    ["golden-hour-eyeshadow-palette", 38, 52],
-    ["liquid-gold-skin-shiner", 55, 74],
-  ];
-  const lookProducts = (await Promise.all(lookSlugs.map(([s]) => getProduct(s)))).filter((p) => p !== undefined);
-  const lookCards = await toCards(lookProducts);
-  const look: LookItem[] = lookCards.map((product, i) => ({ product, x: lookSlugs[i][1], y: lookSlugs[i][2] }));
+  const shoppable = all.filter((p) => p.category !== "courses");
+  const bestsellers = [...shoppable].sort((a, b) => b.reviewCount - a.reviewCount).slice(0, 10);
+  const newest = [...shoppable].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 10);
+
+  const bySlug = new Map(all.map((p) => [p.slug, p]));
+  const lookCards: LookCard[] = looks.map((l) => ({
+    name: l.name,
+    occasion: l.occasion,
+    steps: l.steps,
+    products: l.products.flatMap((s) => {
+      const p = bySlug.get(s);
+      return p ? [{ slug: p.slug, name: p.name, price: p.price, image: p.images[0] }] : [];
+    }),
+  }));
 
   return (
     <>
       <HeroSlider />
       <UspStrip />
+      <CategoryGrid categories={categories} />
       {/* Below-the-fold sections skip layout and paint until they near the viewport. */}
       <div className="home-cv">
-      <CategoryGrid categories={categories} />
-      <ProductRail
-        id="rail-palettes"
-        eyebrow="Pigment-rich palettes"
-        title={
-          <>
-            Eyes that <em className="text-gold-gradient">mesmerise</em>
-          </>
-        }
-        href="/shop/color-cosmetics"
-        products={await toCards(palettes)}
-      />
-      <StoryTimeline />
-      <ShopTheLook items={look} />
-      <ProductRail
-        id="rail-base"
-        eyebrow="Base and powders"
-        title={
-          <>
-            A flawless <em className="text-gold-gradient">canvas</em>
-          </>
-        }
-        href="/shop/mousse-base"
-        products={await toCards(base)}
-      />
-      <Counters />
-      <Marquee />
-      <OfferBanners />
-      <ProductRail
-        id="rail-skin"
-        eyebrow="Skincare"
-        title={
-          <>
-            Glow starts with <em className="text-gold-gradient">skin</em>
-          </>
-        }
-        href="/shop/skincare"
-        products={await toCards(skincare)}
-      />
-      <ProductRail
-        id="rail-hair"
-        eyebrow="Hair products"
-        title={
-          <>
-            Strength, shine and <em className="text-gold-gradient">silk</em>
-          </>
-        }
-        href="/shop/hair-products"
-        products={await toCards(hair)}
-        className="!pt-0"
-      />
-      <CoursesBanner />
-      <WhyYaswa />
-      <Testimonials />
-      <section className="container-x pb-24" aria-labelledby="journal-title">
-        <SectionHeading
-          id="journal-title"
-          eyebrow="Beauty journal"
-          title={
-            <>
-              Tips from the <em className="text-gold-gradient">studio</em>
-            </>
-          }
-          href="/blog"
-          linkLabel="All articles"
+        <ProductRail
+          id="rail-palettes"
+          title="Eyeshadow & Palettes"
+          intro="Richly pigmented palettes, highlighters and cake liners, blended for South Asian undertones."
+          href="/shop/color-cosmetics"
+          products={await toCards(palettes)}
         />
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
-          {posts.slice(0, 3).map((p) => (
-            <BlogCard key={p.slug} post={p} />
-          ))}
-        </div>
-      </section>
+        <StoryTimeline />
+        <LookGenerator looks={lookCards} occasions={occasions} />
+        <ProductRail
+          id="rail-base"
+          title="Base & Powders"
+          intro="Mousse base, loose powder, wet cake and skin shiners for a finish that survives the Karachi heat."
+          href="/shop/mousse-base"
+          products={await toCards(base)}
+        />
+        <ProductRail
+          id="rail-skin"
+          title="Skincare"
+          intro="Serums, cleansers and primers that prep your skin and keep it glowing."
+          href="/shop/skincare"
+          products={await toCards(skincare)}
+        />
+        <Counters />
+        <ProductRail
+          id="rail-hair"
+          title="Hair Products"
+          intro="Oils, masks and sprays for strength, shine and silk."
+          href="/shop/hair-products"
+          products={await toCards(hair)}
+        />
+        <CoursesBanner />
+        <ProductRail
+          id="rail-best"
+          title="Best Sellers"
+          intro="The Yaswa favourites our customers reorder again and again."
+          href="/shop"
+          products={await toCards(bestsellers)}
+        />
+        <WhyYaswa />
+        <ProductRail
+          id="rail-new"
+          title="New Arrivals"
+          intro="Fresh from the studio: the latest shades and formulas."
+          href="/shop"
+          products={await toCards(newest)}
+        />
+        <Testimonials />
+        <section className="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 lg:px-[50px] lg:py-20" aria-labelledby="journal-title">
+          <h2 id="journal-title" className="h-store">
+            Beauty Journal
+          </h2>
+          <p className="mt-3 text-[0.98rem] italic text-mute">Tips, tutorials and routines from the Yaswa studio.</p>
+          <div className="mt-8 grid gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
+            {posts.slice(0, 3).map((p) => (
+              <BlogCard key={p.slug} post={p} />
+            ))}
+          </div>
+          <div className="mt-10 flex justify-center">
+            <Link href="/blog" className="pill pill-solid">
+              View all
+            </Link>
+          </div>
+        </section>
       </div>
     </>
   );

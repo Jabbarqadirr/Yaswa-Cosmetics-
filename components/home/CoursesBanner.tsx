@@ -1,46 +1,48 @@
-import Image from "next/image";
 import Link from "next/link";
-import { Parallax } from "@/components/motion/Parallax";
-import { Magnetic } from "@/components/motion/Magnetic";
+import { ArtImage } from "@/components/ui/ArtImage";
 
-const pills = ["Makeup artistry", "Bridal masterclass", "Hair styling", "Self-makeup online", "Certificates"];
+const quickLinks = [
+  { label: "Makeup artistry", href: "/product/professional-makeup-artistry-course" },
+  { label: "Bridal masterclass", href: "/product/bridal-makeup-masterclass" },
+  { label: "Hair styling", href: "/product/hair-styling-essentials-course" },
+  { label: "Self-makeup online", href: "/product/self-makeup-online-workshop" },
+];
 
+/** Full-width photo band promoting the academy, with two CTAs and quick-link pills. */
 export function CoursesBanner() {
   return (
-    <section className="relative my-10 overflow-hidden" aria-labelledby="courses-banner-title">
-      <div className="relative min-h-[560px] lg:min-h-[640px]">
-        <Parallax amount={20} className="absolute -inset-y-[15%] inset-x-0">
-          <Image src="/images/banners/courses.webp" alt="" fill sizes="100vw" className="object-cover" />
-        </Parallax>
-        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/80 to-ink/30" />
-        <div className="container-x relative flex min-h-[560px] flex-col justify-center py-20 lg:min-h-[640px]">
-          <p className="eyebrow flex items-center gap-3" data-reveal>
-            <span className="h-px w-8 bg-gold" aria-hidden />
-            Yaswa Academy
-          </p>
-          <h2 id="courses-banner-title" className="mt-5 max-w-2xl font-display text-4xl sm:text-5xl lg:text-6xl" data-reveal>
-            Turn your passion into a <em className="text-gold-gradient">profession</em>
+    <section className="relative overflow-hidden" aria-labelledby="courses-banner-title">
+      <div className="relative min-h-[540px] md:min-h-0 md:aspect-[16/7]">
+        <ArtImage desktop="/images/banners/courses.webp" mobile="/images/banners/courses-m.webp" />
+        <div className="absolute inset-0 bg-black/55" />
+        <div className="relative flex min-h-[540px] flex-col items-center justify-center px-5 py-14 text-center text-white md:absolute md:inset-0 md:min-h-0">
+          <p className="eyebrow-dots text-gold-soft">Yaswa Academy</p>
+          <h2 id="courses-banner-title" className="mt-4 max-w-2xl font-display text-[2.1rem] font-semibold leading-tight text-white sm:text-[2.8rem]">
+            Turn your passion into a profession
           </h2>
-          <p className="mt-5 max-w-lg text-ivory/70" data-reveal>
-            Hands-on beauty and hair courses in our Karachi studio, taught by working artists in small batches.
+          <p className="mt-3 max-w-lg text-[1rem] leading-relaxed text-white/85">
+            Hands-on makeup and hair courses in our Karachi studio, taught by working artists in small batches.
           </p>
-          <ul className="mt-8 flex max-w-2xl flex-wrap gap-2" data-reveal>
-            {pills.map((p) => (
-              <li key={p} className="rounded-full border border-gold/30 bg-ink/85 px-4 py-2 text-xs uppercase tracking-[0.15em] text-gold-soft">
-                {p}
-              </li>
-            ))}
-          </ul>
-          <div className="mt-10 flex flex-wrap gap-4" data-reveal>
-            <Magnetic>
-              <Link href="/courses" className="btn btn-gold">
-                Explore courses
-              </Link>
-            </Magnetic>
-            <Link href="/contact" className="btn btn-outline">
+          <div className="mt-7 flex flex-wrap justify-center gap-3">
+            <Link href="/courses" className="pill pill-light">
+              Explore courses
+            </Link>
+            <Link href="/contact" className="pill border border-white/80 text-white hover:bg-white/10">
               Ask about batches
             </Link>
           </div>
+          <ul className="mt-7 flex max-w-2xl flex-wrap justify-center gap-2">
+            {quickLinks.map((l) => (
+              <li key={l.href}>
+                <Link
+                  href={l.href}
+                  className="inline-flex h-9 items-center rounded-full bg-white/15 px-4 text-[0.82rem] text-white backdrop-blur-sm transition-colors hover:bg-white/25"
+                >
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

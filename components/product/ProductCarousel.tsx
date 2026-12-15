@@ -1,29 +1,36 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { cn } from "@/lib/utils";
 import { Icon } from "@/components/ui/Icon";
 import { ProductCard } from "./ProductCard";
 import type { CardProduct } from "./types";
 
+/** Cards shown in the phone/tablet grid. */
+const GRID_LIMIT = 8;
+
 /**
- * Horizontal product rail: native scroll-snap (smooth on touch, zero JS
- * for scrolling), arrow buttons, and a "1 / N" counter.
+ * Product rail.
+ * - Below 1024px: a 2-column grid of up to 8 products.
+ * - From 1024px: a native scroll-snap rail (about 4.6 cards, the next one
+ *   peeking) with a "‹ 1/N ›" pager.
  */
 export function ProductCarousel({ products, label }: { products: CardProduct[]; label: string }) {
   const track = useRef<HTMLUListElement>(null);
-  const [index, setIndex] = useState(0);
-  const [canPrev, setCanPrev] = useState(false);
-  const [canNext, setCanNext] = useState(true);
+  const [pos, setPos] = useState(0);
+  const [total, setTotal] = useState(1);
 
   const update = useCallback(() => {
     const el = track.current;
     if (!el) return;
     const first = el.children[0] as HTMLElement | undefined;
-    const step = first ? first.offsetWidth + parseFloat(getComputedStyle(el).columnGap || "0") : 1;
-    setIndex(Math.round(el.scrollLeft / step));
-    setCanPrev(el.scrollLeft > 4);
-    setCanNext(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
-  }, []);
+    if (!first) return;
+    const step = first.offsetWidth + parseFloat(getComputedStyle(el).columnGap || "0");
+    const visible = Math.max(1, Math.floor((el.clientWidth + 1) / step));
+    setTotal(Math.max(1, products.length - visible + 1));
+    const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
+    setPos(atEnd ? Math.max(0, products.length - visible) : Math.round(el.scrollLeft / step));
+  }, [products.length]);
 
   useEffect(() => {
     update();
@@ -38,55 +45,58 @@ export function ProductCarousel({ products, label }: { products: CardProduct[]; 
 
   const scroll = (dir: 1 | -1) => {
     const el = track.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
+    const first = el?.children[0] as HTMLElement | undefined;
+    if (!el || !first) return;
+    const step = first.offsetWidth + parseFloat(getComputedStyle(el).columnGap || "0");
+    el.scrollBy({ left: dir * step, behavior: "smooth" });
   };
 
   return (
-    <div className="relative" role="region" aria-roledescription="carousel" aria-label={label}>
+    <div role="region" aria-roledescription="carousel" aria-label={label}>
       <ul
         ref={track}
-        className="scrollbar-none -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 px-4 pb-2 sm:-mx-6 sm:scroll-px-6 sm:gap-6 sm:px-6 lg:mx-0 lg:scroll-px-0 lg:px-0"
+        className="grid grid-cols-2 gap-x-3.5 gap-y-9 sm:gap-x-5 lg:scrollbar-none lg:-mr-[50px] lg:flex lg:snap-x lg:snap-mandatory lg:scroll-pr-[50px] lg:gap-7 lg:overflow-x-auto lg:pb-1 lg:pr-[50px]"
       >
-        {products.map((p) => (
-          <li key={p.id} className="w-[72%] shrink-0 snap-start xs:w-[46%] md:w-[31%] xl:w-[calc(25%-1.125rem)]">
-            <ProductCard product={p} sizes="(min-width: 1280px) 22vw, (min-width: 768px) 31vw, 72vw" />
+        {products.map((p, i) => (
+          <li
+            key={p.id}
+            className={cn(
+              "lg:w-[calc((100%-50px-4*1.75rem)/4.6)] lg:shrink-0 lg:snap-start",
+              i >= GRID_LIMIT && "max-lg:hidden",
+            )}
+          >
+            <ProductCard product={p} sizes="(min-width: 1024px) 20vw, 46vw" />
           </li>
         ))}
       </ul>
 
-      <div className="mt-8 flex items-center justify-between gap-6">
-        <p className="text-xs tracking-[0.25em] text-mute tabular-nums" aria-live="polite">
-          <span className="text-gold">{String(Math.min(index + 1, products.length)).padStart(2, "0")}</span> /{" "}
-          {String(products.length).padStart(2, "0")}
-        </p>
-        <div className="h-px flex-1 bg-white/10">
-          <div
-            className="h-px bg-gold transition-[width] duration-500"
-            style={{ width: `${((index + 1) / Math.max(1, products.length)) * 100}%` }}
-          />
-        </div>
-        <div className="flex gap-2">
+      {total > 1 && (
+        <div className="mt-6 hidden items-center justify-center gap-3 text-[0.82rem] text-ivory lg:flex">
           <button
             type="button"
             onClick={() => scroll(-1)}
-            disabled={!canPrev}
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-gold/40 text-gold transition-colors hover:bg-gold hover:text-ink disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-gold"
+            disabled={pos === 0}
+            className="flex h-11 w-11 items-center justify-center text-ivory disabled:text-ivory/30"
             aria-label="Previous products"
           >
-            <Icon name="arrowLeft" size={18} />
+            <Icon name="chevronRight" size={15} className="rotate-180" />
           </button>
+          <span className="min-w-10 text-center tabular-nums" aria-live="polite">
+            {Math.min(pos + 1, total)}
+            <span className="mx-0.5 text-mute">/</span>
+            {total}
+          </span>
           <button
             type="button"
             onClick={() => scroll(1)}
-            disabled={!canNext}
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-gold/40 text-gold transition-colors hover:bg-gold hover:text-ink disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-gold"
+            disabled={pos + 1 >= total}
+            className="flex h-11 w-11 items-center justify-center text-ivory disabled:text-ivory/30"
             aria-label="Next products"
           >
-            <Icon name="arrowRight" size={18} />
+            <Icon name="chevronRight" size={15} />
           </button>
         </div>
-      </div>
+      )}
     </div>
   );
 }

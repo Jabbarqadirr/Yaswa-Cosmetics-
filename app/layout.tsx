@@ -4,17 +4,12 @@ import { siteConfig } from "@/config/site";
 import { getCategories, getProducts } from "@/lib/catalog";
 import { JsonLd, localBusinessJsonLd, organizationJsonLd } from "@/lib/jsonld";
 import { Header } from "@/components/layout/Header";
-import { TopBar } from "@/components/layout/TopBar";
 import { Footer } from "@/components/layout/Footer";
 import type { SearchItem } from "@/components/layout/SearchOverlay";
 import { Overlays } from "@/components/layout/Overlays";
 import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
-import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { RevealManager } from "@/components/motion/RevealManager";
-import { Preloader } from "@/components/motion/Preloader";
-import { Cursor } from "@/components/motion/Cursor";
-import { PageTransition } from "@/components/motion/PageTransition";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -64,18 +59,17 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0B0B0B",
-  colorScheme: "dark",
+  themeColor: "#17120D",
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
 };
 
 /**
- * Runs before first paint:
- * - `js-motion` enables hidden-until-revealed styles only when JS runs and motion is allowed.
- * - `no-preloader` skips the intro on repeat page loads within the session.
+ * Runs before first paint: `js-motion` enables the hidden-until-revealed
+ * styles only when JS runs and the visitor allows motion.
  */
-const bootScript = `(function(){try{var d=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('js-motion');if(sessionStorage.getItem('yaswa-loaded'))d.classList.add('no-preloader')}catch(e){}})();`;
+const bootScript = `(function(){try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js-motion')}catch(e){}})();`;
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const [categories, products] = await Promise.all([getCategories(), getProducts()]);
@@ -95,19 +89,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang="en-PK" className={`${playfair.variable} ${poppins.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
-        <style>{`html.no-preloader #preloader{display:none}`}</style>
-        <noscript>
-          <style>{`#preloader{display:none}`}</style>
-        </noscript>
       </head>
       <body>
-        <Preloader />
-        <SmoothScroll />
         <RevealManager />
-        <PageTransition />
-        <Cursor />
 
-        <TopBar />
         <Header categories={categories} />
         <main id="main" tabIndex={-1} className="outline-none">
           {children}

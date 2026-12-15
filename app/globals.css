@@ -2,14 +2,21 @@
 
 /* ---------- Design tokens ---------- */
 @theme {
-  --color-ink: #0b0b0b;
-  --color-charcoal: #1a1a1a;
-  --color-gold: #c8a27c;
-  --color-gold-soft: #e8d3b5;
-  --color-gold-deep: #9c7a55;
-  --color-ivory: #f8f3ec;
-  --color-smoke: #2a2622;
-  --color-mute: #8f877d;
+  /* Light theme. The legacy names keep their roles: "ink" is the page
+     background and "ivory" the main text colour. */
+  --color-ink: #ffffff;
+  --color-charcoal: #f6f1ea; /* raised surfaces, image wells */
+  --color-gold: #a8835a; /* accents, borders, large text */
+  --color-gold-soft: #ecdcc6;
+  --color-gold-deep: #7a5a36; /* brand: buttons and small gold text (6.3:1 on white) */
+  --color-gold-dark: #5f4529; /* brand hover */
+  --color-ivory: #1f1b17; /* main text */
+  --color-smoke: #e9e2d8;
+  --color-mute: #6b635a; /* secondary text (5.9:1 on white) */
+  --color-cream: #f8f2ea; /* tinted sections */
+  --color-line: #e7e0d6; /* hairlines */
+  --color-espresso: #17120d; /* header bar and dark bands */
+  --color-on-dark: #f4ece1; /* text on espresso */
 
   --font-display: var(--font-playfair), "Playfair Display", Georgia, serif;
   --font-sans: var(--font-poppins), "Poppins", system-ui, sans-serif;
@@ -23,8 +30,8 @@
 /* ---------- Base ---------- */
 @layer base {
   :root {
-    --header-h: 5.25rem;
-    color-scheme: dark;
+    --header-h: 4.5rem;
+    color-scheme: light;
   }
 
   html {
@@ -50,28 +57,36 @@
   }
 
   body {
-    @apply bg-ink font-sans text-ivory/90 antialiased;
+    @apply bg-ink font-sans text-ivory antialiased;
     font-size: 0.9375rem;
     line-height: 1.7;
   }
 
+  /* Headings default to the main text colour; .font-display only sets the face
+     so it inherits colour (it is used on light and dark backgrounds). */
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-ivory;
+  }
   h1,
   h2,
   h3,
   h4,
   .font-display {
-    @apply font-display text-ivory;
+    @apply font-display;
     line-height: 1.15;
     letter-spacing: -0.01em;
   }
 
   ::selection {
-    background: var(--color-gold);
-    color: var(--color-ink);
+    background: var(--color-gold-soft);
+    color: var(--color-ivory);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-gold);
+    outline: 2px solid var(--color-gold-deep);
     outline-offset: 3px;
     border-radius: 2px;
   }
@@ -102,7 +117,7 @@
   }
 
   .text-gold-gradient {
-    background: linear-gradient(110deg, #f3e2c7 0%, #c8a27c 40%, #9c7a55 60%, #e8d3b5 100%);
+    background: linear-gradient(110deg, #a8835a 0%, #7a5a36 55%, #9c7a55 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -125,23 +140,61 @@
   .btn:hover::before {
     transform: translateY(0);
   }
+  /* Gold gradient for headings on espresso bands. */
+  .text-gold-light {
+    background: linear-gradient(110deg, #f3e2c7 0%, #d9b78f 45%, #c8a27c 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
   .btn-gold {
-    @apply bg-gold text-ink;
+    @apply bg-gold-deep text-white;
   }
   .btn-gold::before {
-    @apply bg-ivory;
+    @apply bg-gold-dark;
   }
   .btn-outline {
-    @apply border border-gold/60 text-gold-soft hover:text-ink;
+    @apply border border-gold-deep text-gold-deep hover:text-white;
   }
   .btn-outline::before {
-    @apply bg-gold;
+    @apply bg-gold-deep;
   }
   .btn-dark {
-    @apply bg-ink text-ivory hover:text-ink;
+    @apply bg-espresso text-on-dark hover:text-white;
   }
   .btn-dark::before {
-    @apply bg-gold;
+    @apply bg-gold-deep;
+  }
+
+  /* Rounded "pill" buttons used across the storefront (sentence case). */
+  .pill {
+    @apply inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full px-8 text-[0.95rem] font-medium transition-[background-color,color,box-shadow,border-color] duration-300;
+  }
+  .pill-solid {
+    @apply bg-gold-deep text-white shadow-[0_6px_16px_-8px_rgb(95_69_41/0.7)] hover:bg-gold-dark;
+  }
+  .pill-outline {
+    @apply border border-gold-deep bg-white text-gold-deep shadow-[0_3px_8px_-4px_rgb(31_27_23/0.25)] hover:bg-gold-deep hover:text-white;
+  }
+  .pill-light {
+    @apply bg-white text-gold-deep hover:bg-cream;
+  }
+
+  /* Section headings in the storefront style. */
+  .h-store {
+    @apply font-display text-[1.9rem] leading-[1.15] font-medium uppercase text-ivory sm:text-[2.4rem] lg:text-[2.75rem];
+  }
+  .h-store-center {
+    @apply font-display text-[1.5rem] font-medium uppercase text-ivory lg:text-[1.75rem];
+  }
+  .eyebrow-dots {
+    @apply inline-flex items-center gap-2.5 text-[0.7rem] font-semibold uppercase tracking-[0.2em];
+  }
+  .eyebrow-dots::before,
+  .eyebrow-dots::after {
+    content: "";
+    @apply h-1.5 w-1.5 rounded-full bg-gold;
   }
 
   /* Animated underline for links */
@@ -166,7 +219,7 @@
   }
 
   .glass {
-    background: rgb(11 11 11 / 0.72);
+    background: rgb(255 255 255 / 0.86);
     -webkit-backdrop-filter: blur(16px) saturate(140%);
     backdrop-filter: blur(16px) saturate(140%);
   }
@@ -175,10 +228,11 @@
     @apply w-full rounded-none border-0 border-b border-ivory/20 bg-transparent px-0 py-3 text-ivory placeholder:text-ivory/40 transition-colors focus:border-gold focus:outline-none focus:ring-0;
   }
 
-  .scrollbar-none {
-    scrollbar-width: none;
-  }
-  .scrollbar-none::-webkit-scrollbar {
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
     display: none;
   }
 }
@@ -190,16 +244,16 @@
    element's own transforms and transitions apply again. */
 html.js-motion [data-reveal]:not([data-revealed="done"]) {
   opacity: 0;
-  transform: translate3d(0, 48px, 0);
+  transform: translate3d(0, 16px, 0);
 }
 html.js-motion [data-reveal="left"]:not([data-revealed="done"]) {
-  transform: translate3d(-60px, 0, 0);
+  transform: translate3d(-16px, 0, 0);
 }
 html.js-motion [data-reveal="right"]:not([data-revealed="done"]) {
-  transform: translate3d(60px, 0, 0);
+  transform: translate3d(16px, 0, 0);
 }
 html.js-motion [data-reveal="scale"]:not([data-revealed="done"]) {
-  transform: scale(0.92);
+  transform: scale(0.98);
 }
 html.js-motion [data-reveal="clip"]:not([data-revealed="done"]) {
   opacity: 1;
@@ -211,9 +265,9 @@ html.js-motion [data-reveal][data-revealed="in"] {
   transform: none;
   clip-path: inset(0% 0% 0% 0%);
   transition:
-    opacity 1.1s var(--ease-luxe),
-    transform 1.1s var(--ease-luxe),
-    clip-path 1.1s var(--ease-luxe);
+    opacity 0.7s var(--ease-luxe),
+    transform 0.7s var(--ease-luxe),
+    clip-path 0.7s var(--ease-luxe);
 }
 
 @keyframes marquee {
@@ -291,7 +345,7 @@ html.js-motion [data-hero] [data-slide="0"] [data-fade] {
 .prose-yaswa {
   font-size: 1.0625rem;
   line-height: 1.85;
-  color: rgb(248 243 236 / 0.8);
+  color: rgb(31 27 23 / 0.85);
 }
 .prose-yaswa > * + * {
   margin-top: 1.25em;
@@ -310,7 +364,7 @@ html.js-motion [data-hero] [data-slide="0"] [data-fade] {
   font-weight: 500;
 }
 .prose-yaswa a {
-  color: var(--color-gold);
+  color: var(--color-gold-deep);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -349,7 +403,7 @@ html.js-motion [data-hero] [data-slide="0"] [data-fade] {
   font-family: var(--font-display);
   font-style: italic;
   font-size: 1.25rem;
-  color: var(--color-gold-soft);
+  color: var(--color-gold-deep);
 }
 .prose-yaswa table {
   width: 100%;
@@ -360,12 +414,12 @@ html.js-motion [data-hero] [data-slide="0"] [data-fade] {
 }
 .prose-yaswa th,
 .prose-yaswa td {
-  border-bottom: 1px solid rgb(255 255 255 / 0.1);
+  border-bottom: 1px solid var(--color-line);
   padding: 0.75em 1em 0.75em 0;
   text-align: left;
 }
 .prose-yaswa th {
-  color: var(--color-gold);
+  color: var(--color-gold-deep);
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.12em;
@@ -417,12 +471,12 @@ html.js-motion #preloader [data-tagline] span {
   flex-shrink: 0;
   width: calc(var(--star) * 5 * 26 / 24);
   height: var(--star);
-  background: rgba(232, 211, 181, 0.18);
+  background: rgb(31 27 23 / 0.15);
   -webkit-mask: var(--star-mask) left center / calc(var(--star) * 26 / 24) var(--star) repeat-x;
   mask: var(--star-mask) left center / calc(var(--star) * 26 / 24) var(--star) repeat-x;
 }
 .stars-fill {
   position: absolute;
   inset: 0 auto 0 0;
-  background: var(--color-gold);
+  background: var(--color-ivory);
 }

@@ -1,6 +1,6 @@
 # Yaswa Cosmetics: Unveil Your Beauty
 
-Luxury dark-and-gold storefront for Yaswa Cosmetics (Khayaban-e-Bahria, DHA Karachi). Built with Next.js 15 (App Router), TypeScript, Tailwind CSS v4, GSAP + ScrollTrigger + Lenis and Zustand. It deploys to Vercel with zero configuration.
+Light-themed storefront for Yaswa Cosmetics (Khayaban-e-Bahria, DHA Karachi). Built with Next.js 15 (App Router), TypeScript, Tailwind CSS v4, GSAP and Zustand. It deploys to Vercel with zero configuration.
 
 ## Features
 
@@ -11,15 +11,7 @@ Luxury dark-and-gold storefront for Yaswa Cosmetics (Khayaban-e-Bahria, DHA Kara
   - a persistent cart (saved in the browser)
   - 10% discount plus free shipping on orders of Rs. 5,000 or more
 - **Checkout:** collects name, phone, city and address. Orders are emailed through Resend, and a WhatsApp confirmation link is offered. The server recalculates prices and stock from the catalogue, so totals cannot be tampered with.
-- **Motion:**
-  - a branded preloader, shown once per session
-  - a cinematic hero slider with split-text, parallax and gold particles
-  - page-transition curtain and scroll reveals
-  - product cards with image swap, tilt and fly-to-cart
-  - an image mega menu, gold cursor, magnetic buttons, marquees and counters
-  - product gallery zoom, a sticky add-to-cart bar and animated tabs
-
-  Everything respects `prefers-reduced-motion`. The heavy effects (particles, cursor, tilt, smooth scrolling) run only on desktop pointers.
+- **Motion (subtle):** hero crossfade, short scroll fade-ins, product image swap on hover, fly-to-cart and counting stats. Everything respects `prefers-reduced-motion` (the hero does not autoplay for those visitors).
 - **SEO:**
   - metadata and Open Graph on every page
   - JSON-LD: Organization, LocalBusiness, Product (with reviews), Course, BlogPosting, Breadcrumb and FAQ
@@ -27,7 +19,7 @@ Luxury dark-and-gold storefront for Yaswa Cosmetics (Khayaban-e-Bahria, DHA Kara
 
 ## Local setup
 
-Requirements: Node.js 20.9 or newer. The placeholder image script needs Node 22.6 or newer.
+Requirements: Node.js 20.9 or newer. The `photos` and `icons` scripts need Node 22.6 or newer.
 
 ```bash
 npm install
@@ -40,7 +32,8 @@ npm run dev                  # http://localhost:3000
 | `npm run build`        | Production build                                                    |
 | `npm start`            | Serve the production build                                          |
 | `npm run typecheck`    | TypeScript check                                                    |
-| `npm run placeholders` | Generate any missing placeholder images, plus the favicon from `public/logo.png` |
+| `npm run photos`       | Rebuild the placeholder photos in `public/images` from `scripts/photo-manifest.json` (add `-- --force` to overwrite) |
+| `npm run icons`        | Rebuild the favicon and touch icon from `public/logo.png` |
 
 ## Environment variables
 
@@ -56,15 +49,18 @@ npm run dev                  # http://localhost:3000
 
 | What | Where |
 | ---- | ----- |
-| Logo | `public/logo.png`: a transparent PNG, at least 512×512. Then delete `app/icon.png` and `app/apple-icon.png` and run `npm run placeholders` to rebuild the favicons from the new logo. |
+| Logo | `public/logo.png`: a transparent PNG, at least 512×512. Then run `npm run icons` to rebuild the favicons from the new logo. |
 | Phone, email, WhatsApp, opening hours, map, social links | `config/site.ts`. The phone and WhatsApp numbers are currently `+92 300 0000000` placeholders. |
-| Product photos | `public/images/products/<slug>-1.webp` is the main image and `<slug>-2.webp` the hover image. Keep the file names, or change the paths in `data/products.ts`. A 4:5 ratio works best. |
-| Hero, category, banner and blog images | `public/images/hero`, `categories`, `banners` and `blog`. |
+| Product photos | `public/images/products/<slug>-1.webp` to `-4.webp`: square (1:1), product on a white or light background. `-1` is the main image and `-2` shows on hover. Keep the file names, or change the paths in `data/products.ts`. |
+| Hero and banner images | `public/images/hero` and `public/images/banners`. Each has a 16:9 desktop file (`name.webp`, 1600×900) and a 4:5 mobile file (`name-m.webp`, 800×1000). |
+| Category, blog and testimonial images | `public/images/categories` (1:1), `blog` (3:2) and `testimonials` (1:1 portraits). |
 | Products, prices, stock, courses | `data/products.ts` (30 demo products) |
 | Categories | `data/categories.ts` |
 | Brand story timeline (years and milestones) | `components/home/StoryTimeline.tsx`. These are demo milestones; replace them with the real history. |
 | Testimonials and product reviews | `data/testimonials.ts` and `data/reviews.ts` (demo content) |
 | Blog posts | Add `.mdx` files to `content/blog/`, using the front matter of the existing posts as a template. |
+
+The current photos are neutral CC0 / public-domain stock placeholders (StockSnap and rawpixel, found through Openverse). Their sources are listed in `scripts/photo-manifest.json`. Replace them with Yaswa's own photography before launch.
 
 All pages read the catalogue through `lib/catalog.ts`. To move to Shopify, a CMS or a database later, re-implement the functions in that file; the rest of the site does not need to change.
 

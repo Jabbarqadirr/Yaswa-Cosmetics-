@@ -60,7 +60,7 @@ export function Drawer({
       opener.current = document.activeElement as HTMLElement;
       gsap.set(r, { visibility: "visible" });
       const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
-      tl.to(b, { opacity: 1, duration: reduced ? 0 : 0.5 }, 0).to(p, { ...on, duration: reduced ? 0 : 0.8 }, 0);
+      tl.to(b, { opacity: 1, duration: reduced ? 0 : 0.3 }, 0).to(p, { ...on, duration: reduced ? 0 : 0.45 }, 0);
       const staggered = p.querySelectorAll("[data-stagger]");
       if (!reduced && staggered.length) {
         tl.fromTo(
@@ -83,8 +83,8 @@ export function Drawer({
             gsap.set(r, { visibility: "hidden" });
           },
         })
-        .to(p, { ...off, duration: reduced ? 0 : 0.6 }, 0)
-        .to(b, { opacity: 0, duration: reduced ? 0 : 0.5 }, 0.1);
+        .to(p, { ...off, duration: reduced ? 0 : 0.35 }, 0)
+        .to(b, { opacity: 0, duration: reduced ? 0 : 0.3 }, 0.05);
       opener.current?.focus?.({ preventScroll: true });
     }
   }, [open, side]);
@@ -109,7 +109,7 @@ export function Drawer({
 
   return (
     <div ref={root} className="fixed inset-0 z-[80]" style={{ visibility: "hidden" }} aria-hidden={!open}>
-      <div ref={backdrop} className="absolute inset-0 bg-ink/80" onClick={onClose} />
+      <div ref={backdrop} className="absolute inset-0 bg-black/45" onClick={onClose} />
       <div
         ref={panel}
         role="dialog"
@@ -118,10 +118,10 @@ export function Drawer({
         onKeyDown={onKeyDown}
         data-lenis-prevent
         className={cn(
-          "absolute flex flex-col bg-charcoal shadow-2xl",
-          side === "right" && cn("inset-y-0 right-0 w-full border-l border-gold/15", wide ? "max-w-xl" : "max-w-md"),
-          side === "left" && "inset-y-0 left-0 w-[88%] max-w-sm border-r border-gold/15",
-          side === "top" && "inset-x-0 top-0 max-h-[100dvh] border-b border-gold/15",
+          "absolute flex flex-col bg-white shadow-2xl",
+          side === "right" && cn("inset-y-0 right-0 w-full border-l border-line", wide ? "max-w-xl" : "max-w-md"),
+          side === "left" && "inset-y-0 left-0 w-[88%] max-w-sm border-r border-line",
+          side === "top" && "inset-x-0 top-0 max-h-[100dvh] border-b border-line",
           className,
         )}
       >

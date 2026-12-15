@@ -27,7 +27,8 @@ export function AddToCartButton({
   imageRef?: RefObject<HTMLElement | null>;
   label?: string;
   className?: string;
-  variant?: "gold" | "outline" | "dark";
+  /** "pill-*" are the rounded storefront buttons (text only, no bag icon). */
+  variant?: "gold" | "outline" | "dark" | "pill-outline" | "pill-solid";
   openCartAfter?: boolean;
   disabled?: boolean;
   compact?: boolean;
@@ -37,6 +38,7 @@ export function AddToCartButton({
   const open = useUI((s) => s.open);
   const [state, setState] = useState<State>("idle");
   const timer = useRef<number>(0);
+  const isPill = variant.startsWith("pill");
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
@@ -59,12 +61,15 @@ export function AddToCartButton({
       disabled={disabled}
       aria-live="polite"
       className={cn(
-        "btn transition-[width,background-color,color] disabled:cursor-not-allowed disabled:opacity-50",
+        "disabled:cursor-not-allowed disabled:opacity-50",
+        isPill ? "pill" : "btn transition-[width,background-color,color]",
         variant === "gold" && "btn-gold",
         variant === "outline" && "btn-outline",
         variant === "dark" && "btn-dark",
-        compact && "px-5 py-3 text-[0.7rem]",
-        state === "added" && "!bg-gold !text-ink",
+        variant === "pill-outline" && "pill-outline",
+        variant === "pill-solid" && "pill-solid",
+        compact && !isPill && "px-5 py-3 text-[0.7rem]",
+        state === "added" && "!bg-gold-deep !text-white",
         className,
       )}
     >
@@ -75,7 +80,7 @@ export function AddToCartButton({
             state === "idle" ? "translate-y-0 opacity-100" : "-translate-y-3 opacity-0",
           )}
         >
-          <Icon name="bag" size={compact ? 15 : 17} />
+          {!isPill && <Icon name="bag" size={compact ? 15 : 17} />}
           {label}
         </span>
         <span

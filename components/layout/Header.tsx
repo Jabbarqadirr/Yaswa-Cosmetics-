@@ -13,17 +13,20 @@ import { Icon } from "@/components/ui/Icon";
 import { Logo } from "@/components/ui/Logo";
 import { MegaMenu, type MegaKey } from "./MegaMenu";
 
+const iconBtn =
+  "relative flex h-11 w-11 items-center justify-center rounded-full text-on-dark transition-colors hover:bg-white/10";
+
 /**
- * Sticky header. Transparent over the page top, then shrinks and turns into
- * blurred glass once scrolled. Hosts the mega menu and action icons.
+ * Store header.
+ * - A solid espresso bar: menu (and search on desktop) left, logo centred,
+ *   actions right. Phones show search beside the cart.
+ * - Desktop adds a white navigation row with the mega menu.
+ * - Sticky, hiding while scrolling down and returning on scroll up.
  */
 export function Header({ categories }: { categories: Category[] }) {
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [mega, setMega] = useState<MegaKey | null>(null);
-  // The mega menu is mounted on first use, keeping it out of the initial render.
-  const megaUsed = useRef(false);
-  if (mega) megaUsed.current = true;
   const closeTimer = useRef<number>(0);
   const openTimer = useRef<number>(0);
 
@@ -33,11 +36,16 @@ export function Header({ categories }: { categories: Category[] }) {
   const count = hydrated ? cartCount(items) : 0;
   const cartIcon = useRef<HTMLButtonElement>(null);
 
-  // Shrink on scroll (rAF-throttled, passive).
+  // Hide on scroll down, reveal on scroll up (rAF-throttled, passive).
   useEffect(() => {
+    let last = window.scrollY;
     let ticking = false;
     const update = () => {
-      setScrolled(window.scrollY > 24);
+      const y = window.scrollY;
+      if (Math.abs(y - last) > 6) {
+        setHidden(y > last && y > 240);
+        last = y;
+      }
       ticking = false;
     };
     const onScroll = () => {
@@ -46,7 +54,6 @@ export function Header({ categories }: { categories: Category[] }) {
         requestAnimationFrame(update);
       }
     };
-    update();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -57,23 +64,27 @@ export function Header({ categories }: { categories: Category[] }) {
     close();
   }, [pathname, close]);
 
+  // Keep the header in view while a menu is open.
+  const isHidden = hidden && !mega && !panel;
+
   // Bounce the bag when something is added.
   useEffect(() => {
     if (!cartPulse || !cartIcon.current) return;
-    cartIcon.current.animate(
-      [{ transform: "scale(1)" }, { transform: "scale(1.3) rotate(-8deg)" }, { transform: "scale(1)" }],
-      { duration: 600, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
-    );
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    cartIcon.current.animate([{ transform: "scale(1)" }, { transform: "scale(1.18)" }, { transform: "scale(1)" }], {
+      duration: 400,
+      easing: "ease-out",
+    });
   }, [cartPulse]);
 
   const scheduleOpen = useCallback((key: MegaKey) => {
     window.clearTimeout(closeTimer.current);
     window.clearTimeout(openTimer.current);
-    openTimer.current = window.setTimeout(() => setMega(key), 90);
+    openTimer.current = window.setTimeout(() => setMega(key), 80);
   }, []);
   const scheduleClose = useCallback(() => {
     window.clearTimeout(openTimer.current);
-    closeTimer.current = window.setTimeout(() => setMega(null), 180);
+    closeTimer.current = window.setTimeout(() => setMega(null), 160);
   }, []);
   const cancelClose = useCallback(() => window.clearTimeout(closeTimer.current), []);
 
@@ -81,126 +92,109 @@ export function Header({ categories }: { categories: Category[] }) {
 
   return (
     <header
-      data-scrolled={scrolled || mega ? "" : undefined}
       className={cn(
-        "group/header sticky top-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-500",
-        scrolled || mega ? "glass shadow-[0_10px_40px_-20px_rgba(0,0,0,0.9)]" : "bg-transparent",
+        "sticky top-0 z-50 transition-transform duration-300 ease-out",
+        isHidden && "-translate-y-full",
       )}
-      style={{ ["--hh" as string]: scrolled ? "4rem" : "var(--header-h)" }}
     >
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:z-[70] focus:rounded focus:bg-gold focus:px-4 focus:py-2 focus:text-ink"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:z-[70] focus:rounded focus:bg-white focus:px-4 focus:py-2 focus:text-ivory"
       >
         Skip to content
       </a>
 
-      <div className="container-x relative">
-        <div className="flex h-[var(--hh)] items-center justify-between gap-4 transition-[height] duration-500 ease-[var(--ease-luxe)]">
-          {/* Mobile: menu button */}
-          <button
-            type="button"
-            className="-ml-2 p-2 text-ivory lg:hidden"
-            aria-label="Open menu"
-            aria-expanded={panel === "menu"}
-            onClick={() => open("menu")}
-          >
-            <Icon name="menu" size={24} />
-          </button>
-
-          {/* Logo: centred on mobile, left on desktop */}
-          <div
-            className={cn(
-              "absolute left-1/2 -translate-x-1/2 transition-transform duration-500 ease-[var(--ease-luxe)] lg:static lg:translate-x-0",
-              scrolled ? "scale-[0.72]" : "scale-100",
-            )}
-            style={{ transformOrigin: "center" }}
-          >
-            <Logo size={64} priority withText />
-          </div>
-
-          {/* Desktop navigation */}
-          <nav aria-label="Main" className="hidden lg:block" onPointerLeave={scheduleClose}>
-            <ul className="flex items-center gap-1 xl:gap-3">
-              {mainNav.map((item) => {
-                const key = item.mega as MegaKey | undefined;
-                return (
-                  <li key={item.href} className="relative" onPointerEnter={() => (key ? scheduleOpen(key) : scheduleClose())}>
-                    <div className="flex items-center">
-                      <Link
-                        href={item.href}
-                        aria-current={isActive(item.href) ? "page" : undefined}
-                        className={cn(
-                          "link-underline px-2 py-2 text-[0.78rem] uppercase tracking-[0.16em] transition-colors",
-                          isActive(item.href) || mega === key ? "text-gold" : "text-ivory/85 hover:text-gold",
-                        )}
-                      >
-                        {item.label}
-                      </Link>
-                      {key && (
-                        <button
-                          type="button"
-                          className="-ml-1 p-1 text-ivory/60 hover:text-gold"
-                          aria-label={`${item.label} submenu`}
-                          aria-expanded={mega === key}
-                          aria-controls={`mega-${key}`}
-                          onClick={() => setMega((m) => (m === key ? null : key))}
-                        >
-                          <Icon
-                            name="chevronDown"
-                            size={14}
-                            className={cn("transition-transform duration-300", mega === key && "rotate-180")}
-                          />
-                        </button>
-                      )}
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
-
-          {/* Actions */}
-          <div className="flex items-center gap-1 sm:gap-2">
+      {/* Brand bar */}
+      <div className="bg-espresso">
+        <div className="relative mx-auto flex h-[4.5rem] max-w-[1440px] items-center justify-between px-3 sm:px-5 lg:h-[5.6rem] lg:px-8">
+          <div className="flex items-center gap-1">
             <button
               type="button"
-              className="p-2 text-ivory transition-colors hover:text-gold"
-              aria-label="Search"
-              onClick={() => open("search")}
+              className={iconBtn}
+              aria-label="Open menu"
+              aria-expanded={panel === "menu"}
+              onClick={() => open("menu")}
             >
-              <Icon name="search" size={21} />
+              <Icon name="menu" size={24} strokeWidth={1.4} />
             </button>
-            <Link
-              href="/store-locator"
-              className="hidden p-2 text-ivory transition-colors hover:text-gold sm:inline-flex"
-              aria-label="Store locator"
-            >
-              <Icon name="pin" size={21} />
+            <button type="button" className={cn(iconBtn, "hidden lg:flex")} aria-label="Search" onClick={() => open("search")}>
+              <Icon name="search" size={22} strokeWidth={1.5} />
+            </button>
+          </div>
+
+          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+            <Logo wordmark />
+          </div>
+
+          <div className="flex items-center gap-1">
+            <button type="button" className={cn(iconBtn, "lg:hidden")} aria-label="Search" onClick={() => open("search")}>
+              <Icon name="search" size={22} strokeWidth={1.5} />
+            </button>
+            <Link href="/store-locator" className={cn(iconBtn, "hidden lg:flex")} aria-label="Store locator">
+              <Icon name="pin" size={22} strokeWidth={1.5} />
             </Link>
             <button
               ref={cartIcon}
               id="cart-icon"
               type="button"
-              className="relative p-2 text-ivory transition-colors hover:text-gold"
+              className={iconBtn}
               aria-label={`Open cart, ${count} item${count === 1 ? "" : "s"}`}
               onClick={() => open("cart")}
             >
-              <Icon name="bag" size={22} />
-              <span
-                className={cn(
-                  "absolute right-0 top-0 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-gold px-1 text-[0.62rem] font-semibold text-ink transition-transform duration-300",
-                  count ? "scale-100" : "scale-0",
-                )}
-              >
-                {count}
-              </span>
+              <Icon name="bag" size={22} strokeWidth={1.5} />
+              {count > 0 && (
+                <span className="absolute right-1 top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-gold-soft px-1 text-[0.62rem] font-semibold text-ivory">
+                  {count}
+                </span>
+              )}
             </button>
           </div>
         </div>
       </div>
 
-      <div className="hidden lg:block">
-        {megaUsed.current && (
+      {/* Desktop navigation row + mega menu */}
+      <div className="relative hidden border-b border-line bg-white lg:block" onPointerLeave={scheduleClose}>
+        <nav aria-label="Main">
+          <ul className="mx-auto flex h-12 max-w-[1440px] items-center justify-center gap-1 px-8 xl:gap-4">
+            {mainNav.map((item) => {
+              const key = item.mega as MegaKey | undefined;
+              const on = isActive(item.href) || mega === key;
+              return (
+                <li key={item.href} onPointerEnter={() => (key ? scheduleOpen(key) : scheduleClose())}>
+                  <div className="flex items-center">
+                    <Link
+                      href={item.href}
+                      aria-current={isActive(item.href) ? "page" : undefined}
+                      className={cn(
+                        "px-3 py-3 text-[0.92rem] transition-colors",
+                        on ? "text-gold-deep underline decoration-1 underline-offset-[6px]" : "text-ivory hover:text-gold-deep",
+                      )}
+                    >
+                      {item.label}
+                    </Link>
+                    {key && (
+                      <button
+                        type="button"
+                        className="-ml-2 p-1 text-mute hover:text-gold-deep"
+                        aria-label={`${item.label} menu`}
+                        aria-expanded={mega === key}
+                        aria-controls={`mega-${key}`}
+                        onClick={() => setMega((m) => (m === key ? null : key))}
+                      >
+                        <Icon
+                          name="chevronDown"
+                          size={14}
+                          className={cn("transition-transform duration-200", mega === key && "rotate-180")}
+                        />
+                      </button>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+
         <MegaMenu
           active={mega}
           categories={categories}
@@ -208,11 +202,7 @@ export function Header({ categories }: { categories: Category[] }) {
           onPointerEnter={cancelClose}
           onPointerLeave={scheduleClose}
         />
-        )}
       </div>
-
-      {/* Gold hairline that fades in once scrolled */}
-      <div className="gold-rule absolute inset-x-0 bottom-0 opacity-0 transition-opacity duration-500 group-data-[scrolled]/header:opacity-60" />
     </header>
   );
 }

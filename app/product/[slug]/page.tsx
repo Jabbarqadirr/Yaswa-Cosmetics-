@@ -305,12 +305,7 @@ export default async function ProductPage({ params }: Props) {
       {related.length > 0 && (
         <ProductRail
           id="related-title"
-          eyebrow="You may also love"
-          title={
-            <>
-              Complete your <em className="text-gold-gradient">ritual</em>
-            </>
-          }
+          title="You may also like"
           href={category ? (isCourse ? "/courses" : `/shop/${parent?.slug ?? category.slug}`) : "/shop"}
           products={await toCards(related)}
         />
