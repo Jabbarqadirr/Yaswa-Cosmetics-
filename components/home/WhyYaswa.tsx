@@ -48,8 +48,7 @@ export function WhyYaswa() {
   return (
     <section className="mx-auto max-w-[1000px] px-4 py-12 sm:px-6 lg:py-14" aria-labelledby="why-title">
       <div className="text-center">
-        <p className="eyebrow-dots text-gold-deep">The Yaswa difference</p>
-        <h2 id="why-title" className="mt-4 font-display text-[1.9rem] font-semibold leading-tight text-ivory sm:text-[2.4rem]">
+        <h2 id="why-title" className="font-display text-[1.9rem] font-semibold leading-tight text-ivory sm:text-[2.4rem]">
           Why choose <em className="text-gold-gradient">Yaswa</em>
         </h2>
       </div>
