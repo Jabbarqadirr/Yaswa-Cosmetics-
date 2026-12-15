@@ -1,0 +1,428 @@
+@import "tailwindcss";
+
+/* ---------- Design tokens ---------- */
+@theme {
+  --color-ink: #0b0b0b;
+  --color-charcoal: #1a1a1a;
+  --color-gold: #c8a27c;
+  --color-gold-soft: #e8d3b5;
+  --color-gold-deep: #9c7a55;
+  --color-ivory: #f8f3ec;
+  --color-smoke: #2a2622;
+  --color-mute: #8f877d;
+
+  --font-display: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-sans: var(--font-poppins), "Poppins", system-ui, sans-serif;
+
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
+
+  --breakpoint-xs: 26rem;
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  :root {
+    --header-h: 5.25rem;
+    color-scheme: dark;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Lenis */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  body {
+    @apply bg-ink font-sans text-ivory/90 antialiased;
+    font-size: 0.9375rem;
+    line-height: 1.7;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    @apply font-display text-ivory;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  img {
+    -webkit-user-drag: none;
+  }
+
+  /* Hide the native cursor only when the custom cursor is active. */
+  html.has-cursor,
+  html.has-cursor * {
+    cursor: none !important;
+  }
+}
+
+/* ---------- Components ---------- */
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10;
+  }
+
+  .eyebrow {
+    @apply font-sans text-[0.7rem] font-medium uppercase tracking-[0.32em] text-gold;
+  }
+
+  .h-section {
+    @apply font-display text-3xl text-ivory sm:text-4xl lg:text-5xl;
+  }
+
+  .text-gold-gradient {
+    background: linear-gradient(110deg, #f3e2c7 0%, #c8a27c 40%, #9c7a55 60%, #e8d3b5 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .btn {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-full px-7 py-3.5 text-[0.8rem] font-medium uppercase tracking-[0.18em] transition-colors duration-500;
+    isolation: isolate;
+  }
+  /* Gold fill sweeping up from the bottom on hover. */
+  .btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    transform: translateY(101%);
+    transition: transform 0.6s var(--ease-luxe);
+  }
+  .btn:hover::before {
+    transform: translateY(0);
+  }
+  .btn-gold {
+    @apply bg-gold text-ink;
+  }
+  .btn-gold::before {
+    @apply bg-ivory;
+  }
+  .btn-outline {
+    @apply border border-gold/60 text-gold-soft hover:text-ink;
+  }
+  .btn-outline::before {
+    @apply bg-gold;
+  }
+  .btn-dark {
+    @apply bg-ink text-ivory hover:text-ink;
+  }
+  .btn-dark::before {
+    @apply bg-gold;
+  }
+
+  /* Animated underline for links */
+  .link-underline {
+    position: relative;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 100% 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.5s var(--ease-luxe), color 0.3s;
+  }
+  .link-underline:hover,
+  .link-underline[aria-current="page"],
+  .link-underline:focus-visible {
+    background-size: 100% 1px;
+    background-position: 0 100%;
+  }
+
+  .gold-rule {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+  }
+
+  .glass {
+    background: rgb(11 11 11 / 0.72);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+  }
+
+  .input {
+    @apply w-full rounded-none border-0 border-b border-ivory/20 bg-transparent px-0 py-3 text-ivory placeholder:text-ivory/40 transition-colors focus:border-gold focus:outline-none focus:ring-0;
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ---------- Motion helpers ---------- */
+
+/* Scroll reveals (driven by RevealManager). Elements start hidden only when
+   JS + motion are available; once revealed the overrides are dropped so an
+   element's own transforms and transitions apply again. */
+html.js-motion [data-reveal]:not([data-revealed="done"]) {
+  opacity: 0;
+  transform: translate3d(0, 48px, 0);
+}
+html.js-motion [data-reveal="left"]:not([data-revealed="done"]) {
+  transform: translate3d(-60px, 0, 0);
+}
+html.js-motion [data-reveal="right"]:not([data-revealed="done"]) {
+  transform: translate3d(60px, 0, 0);
+}
+html.js-motion [data-reveal="scale"]:not([data-revealed="done"]) {
+  transform: scale(0.92);
+}
+html.js-motion [data-reveal="clip"]:not([data-revealed="done"]) {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(100% 0% 0% 0%);
+}
+html.js-motion [data-reveal][data-revealed="in"] {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0% 0% 0% 0%);
+  transition:
+    opacity 1.1s var(--ease-luxe),
+    transform 1.1s var(--ease-luxe),
+    clip-path 1.1s var(--ease-luxe);
+}
+
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.animate-marquee {
+  animation: marquee var(--marquee-duration, 40s) linear infinite;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: 200% center;
+  }
+}
+.animate-shimmer {
+  background-size: 200% auto;
+  animation: shimmer 6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  html.js-motion [data-reveal]:not([data-revealed="done"]) {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+  }
+}
+
+/* Remove the native clear button on search inputs (we provide our own close). */
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Hero: pre-hide the first slide's animated parts so there is no flash before GSAP runs. */
+html.js-motion [data-hero] [data-slide="0"] [data-char] {
+  transform: translateY(115%);
+}
+html.js-motion [data-hero] [data-slide="0"] [data-fade] {
+  opacity: 0;
+}
+
+@keyframes hero-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes scroll-cue {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
+
+/* ---------- Long-form article typography ---------- */
+.prose-yaswa {
+  font-size: 1.0625rem;
+  line-height: 1.85;
+  color: rgb(248 243 236 / 0.8);
+}
+.prose-yaswa > * + * {
+  margin-top: 1.25em;
+}
+.prose-yaswa h2 {
+  margin-top: 2.2em;
+  font-size: 1.85rem;
+  color: var(--color-ivory);
+}
+.prose-yaswa h3 {
+  margin-top: 1.8em;
+  font-size: 1.4rem;
+}
+.prose-yaswa strong {
+  color: var(--color-ivory);
+  font-weight: 500;
+}
+.prose-yaswa a {
+  color: var(--color-gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose-yaswa ul,
+.prose-yaswa ol {
+  padding-left: 1.25em;
+}
+.prose-yaswa ul {
+  list-style: none;
+}
+.prose-yaswa ul li {
+  position: relative;
+}
+.prose-yaswa ul li::before {
+  content: "";
+  position: absolute;
+  left: -1.1em;
+  top: 0.8em;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--color-gold);
+}
+.prose-yaswa ol {
+  list-style: decimal;
+}
+.prose-yaswa ol li::marker {
+  color: var(--color-gold);
+}
+.prose-yaswa li + li {
+  margin-top: 0.5em;
+}
+.prose-yaswa blockquote {
+  border-left: 2px solid var(--color-gold);
+  padding: 0.5em 0 0.5em 1.4em;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--color-gold-soft);
+}
+.prose-yaswa table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  display: block;
+  overflow-x: auto;
+}
+.prose-yaswa th,
+.prose-yaswa td {
+  border-bottom: 1px solid rgb(255 255 255 / 0.1);
+  padding: 0.75em 1em 0.75em 0;
+  text-align: left;
+}
+.prose-yaswa th {
+  color: var(--color-gold);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.72rem;
+}
+
+/* Preloader intro: pure CSS so it starts with the first paint. */
+html.js-motion #preloader [data-ring] {
+  stroke-dasharray: 1;
+  animation: pl-ring 1.4s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+html.js-motion #preloader [data-logo] {
+  animation: pl-logo 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+html.js-motion #preloader [data-line] {
+  animation: pl-line 1s cubic-bezier(0.65, 0, 0.35, 1) 0.6s both;
+}
+html.js-motion #preloader [data-tagline] span {
+  animation: pl-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes pl-ring {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes pl-logo {
+  from { opacity: 0.01; transform: scale(0.82); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes pl-line {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes pl-rise {
+  from { transform: translateY(110%); }
+  to { transform: translateY(0); }
+}
+
+/* Home: let the browser skip rendering of off-screen sections. */
+.home-cv > * {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
+/* Star ratings: a repeated star mask; the fill layer is clipped to the score. */
+.stars {
+  --star-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 24'%3E%3Cpath d='m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z'/%3E%3C/svg%3E");
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  width: calc(var(--star) * 5 * 26 / 24);
+  height: var(--star);
+  background: rgba(232, 211, 181, 0.18);
+  -webkit-mask: var(--star-mask) left center / calc(var(--star) * 26 / 24) var(--star) repeat-x;
+  mask: var(--star-mask) left center / calc(var(--star) * 26 / 24) var(--star) repeat-x;
+}
+.stars-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--color-gold);
+}
