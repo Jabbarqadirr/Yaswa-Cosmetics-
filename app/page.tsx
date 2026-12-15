@@ -46,8 +46,7 @@ export default async function HomePage() {
       <HeroSlider />
       <UspStrip />
       <CategoryGrid categories={categories} />
-      {/* Below-the-fold sections skip layout and paint until they near the viewport. */}
-      <div className="home-cv">
+      <div>
         <ProductRail
           id="rail-palettes"
           title="Eyeshadow & Palettes"

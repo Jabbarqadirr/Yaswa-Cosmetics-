@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { formatPrice } from "@/lib/utils";
 import { useUI } from "@/store/ui";
 import { AddToCartButton } from "./AddToCartButton";
@@ -19,6 +19,9 @@ const BADGE: Record<string, string> = { new: "New", bestseller: "Bestseller", li
  */
 export function ProductCard({ product, priority = false, sizes }: { product: CardProduct; priority?: boolean; sizes?: string }) {
   const media = useRef<HTMLDivElement>(null);
+  // The hover photo is only requested once the pointer first enters the card,
+  // so scrolling past a row decodes one image per card instead of two.
+  const [hoverReady, setHoverReady] = useState(false);
   const setQuickView = useUI((s) => s.setQuickView);
   const onSale = Boolean(product.compareAtPrice && product.compareAtPrice > product.price);
   const isCourse = Boolean(product.course);
@@ -28,7 +31,10 @@ export function ProductCard({ product, priority = false, sizes }: { product: Car
   const badge = onSale ? "Sale" : product.badges?.[0] ? BADGE[product.badges[0]] : null;
 
   return (
-    <article className="group/card flex h-full flex-col text-center">
+    <article
+      className="group/card flex h-full flex-col text-center"
+      onPointerEnter={(e) => e.pointerType === "mouse" && setHoverReady(true)}
+    >
       <div ref={media} className="relative aspect-square overflow-hidden bg-charcoal">
         <Link href={href} className="absolute inset-0" aria-label={product.name}>
           <Image
@@ -39,7 +45,7 @@ export function ProductCard({ product, priority = false, sizes }: { product: Car
             sizes={imgSizes}
             className="object-cover transition-[opacity,transform] duration-500 ease-out [@media(hover:hover)]:group-hover/card:opacity-0"
           />
-          {product.images[1] && (
+          {hoverReady && product.images[1] && (
             <Image
               src={product.images[1]}
               alt=""

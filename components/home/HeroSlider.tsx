@@ -55,13 +55,14 @@ export function HeroSlider() {
               aria-hidden={!on}
             >
               <ArtImage desktop={s.image} mobile={s.imageMobile} priority={i === 0} />
-              <div className="absolute inset-0 bg-black/35" />
-              <div className="absolute inset-0 flex flex-col items-center justify-center px-5 text-center text-white">
+              {/* Light scrim: a soft pool of shade behind the centred copy only, so the photo stays bright at the edges. */}
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_55%_at_center,rgba(0,0,0,0.30),rgba(0,0,0,0.06)_75%,transparent)]" />
+              <div className="absolute inset-0 flex flex-col items-center justify-center px-5 text-center text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.35),0_2px_24px_rgba(0,0,0,0.35)]">
                 <Heading className="max-w-[16ch] font-display text-[2.55rem] font-semibold uppercase leading-[1.12] text-white sm:text-5xl lg:text-[3.6rem]">
                   {s.title}
                 </Heading>
                 <p className="mt-4 max-w-[34rem] text-[1rem] leading-relaxed text-white/90 sm:text-[1.05rem]">{s.text}</p>
-                <Link href={s.cta.href} className="pill pill-light mt-7 px-9 text-[1rem]" tabIndex={on ? 0 : -1}>
+                <Link href={s.cta.href} className="pill pill-light mt-7 px-9 text-[1rem] [text-shadow:none]" tabIndex={on ? 0 : -1}>
                   {s.cta.label}
                 </Link>
               </div>

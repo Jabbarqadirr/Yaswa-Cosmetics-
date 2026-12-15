@@ -35,11 +35,21 @@ export function ProductCarousel({ products, label }: { products: CardProduct[]; 
   useEffect(() => {
     update();
     const el = track.current;
-    el?.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
+    // At most one measurement per frame while scrolling.
+    let raf = 0;
+    const onScroll = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        update();
+      });
+    };
+    el?.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
     return () => {
-      el?.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
+      cancelAnimationFrame(raf);
+      el?.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
     };
   }, [update]);
 

@@ -22,13 +22,13 @@ export function ArtImage({
   breakpoint?: number;
   className?: string;
 }) {
-  const common = { alt, sizes: "100vw", quality: 75 } as const;
+  const common = { alt, sizes: "100vw", quality: 85 } as const;
   const {
     props: { srcSet: desktopSet },
-  } = getImageProps({ ...common, src: desktop, width: 1600, height: 900 });
+  } = getImageProps({ ...common, src: desktop, width: 2400, height: 1350 });
   const {
     props: { srcSet: mobileSet, ...img },
-  } = getImageProps({ ...common, src: mobile, width: 800, height: 1000 });
+  } = getImageProps({ ...common, src: mobile, width: 1080, height: 1350 });
 
   return (
     <picture>

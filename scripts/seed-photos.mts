@@ -6,9 +6,9 @@
  *
  * Sources are CC0 / public-domain photos. They are downloaded once into
  * .cache/photos (git-ignored) and cropped to the aspect ratios the layout uses:
- *   products      1:1   800×800   (4 per product)
- *   categories    1:1   600×600
- *   banners/hero  16:9  1600×900  plus a 4:5 800×1000 mobile crop (-m suffix)
+ *   products      1:1   1200×1200 (800×800 from 960px sources; 4 per product)
+ *   categories    1:1   800×800
+ *   banners/hero  16:9  2400×1350 plus a 4:5 1080×1350 mobile crop (-m suffix)
  *   blog covers   3:2   1200×800
  *   testimonials  1:1   320×320
  * Real photography replaces these files using the same names.
@@ -63,18 +63,21 @@ async function out(rel: string, ref: string, w: number, h: number) {
       .extract({ left: Math.round((w - cw) / 2), top: Math.round((h - ch) / 2), width: cw, height: ch })
       .resize(w, h);
   }
-  await img.webp({ quality: 78 }).toFile(dest);
+  await img.webp({ quality: 82 }).toFile(dest);
   written++;
 }
 
 for (const [slug, refs] of Object.entries(manifest.products)) {
-  for (const [i, ref] of refs.entries()) await out(`products/${slug}-${i + 1}.webp`, ref, 800, 800);
+  for (const [i, ref] of refs.entries()) {
+    const size = ref.startsWith("P") ? 1200 : 800; // Pexels sources are 2400px wide; the CC0 ones 960px
+    await out(`products/${slug}-${i + 1}.webp`, ref, size, size);
+  }
 }
-for (const [slug, ref] of Object.entries(manifest.categories)) await out(`categories/${slug}.webp`, ref, 600, 600);
+for (const [slug, ref] of Object.entries(manifest.categories)) await out(`categories/${slug}.webp`, ref, 800, 800);
 for (const [name, ref] of Object.entries(manifest.banners)) {
   const dir = name.startsWith("hero-") ? "hero" : "banners";
-  await out(`${dir}/${name}.webp`, ref, 1600, 900);
-  await out(`${dir}/${name}-m.webp`, ref, 800, 1000);
+  await out(`${dir}/${name}.webp`, ref, 2400, 1350);
+  await out(`${dir}/${name}-m.webp`, ref, 1080, 1350);
 }
 for (const [name, ref] of Object.entries(manifest.blog)) await out(`blog/${name}.webp`, ref, 1200, 800);
 for (const [i, ref] of manifest.testimonials.entries()) await out(`testimonials/t-${i + 1}.webp`, ref, 320, 320);

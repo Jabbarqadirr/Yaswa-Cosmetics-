@@ -52,7 +52,7 @@ npm run dev                  # http://localhost:3000
 | Logo | `public/logo.png`: a transparent PNG, at least 512×512. Then run `npm run icons` to rebuild the favicons from the new logo. |
 | Phone, email, WhatsApp, opening hours, map, social links | `config/site.ts`. The phone and WhatsApp numbers are currently `+92 300 0000000` placeholders. |
 | Product photos | `public/images/products/<slug>-1.webp` to `-4.webp`: square (1:1), product on a white or light background. `-1` is the main image and `-2` shows on hover. Keep the file names, or change the paths in `data/products.ts`. |
-| Hero and banner images | `public/images/hero` and `public/images/banners`. Each has a 16:9 desktop file (`name.webp`, 1600×900) and a 4:5 mobile file (`name-m.webp`, 800×1000). |
+| Hero and banner images | `public/images/hero` and `public/images/banners`. Each has a 16:9 desktop file (`name.webp`, 2400×1350) and a 4:5 mobile file (`name-m.webp`, 1080×1350). |
 | Category, blog and testimonial images | `public/images/categories` (1:1), `blog` (3:2) and `testimonials` (1:1 portraits). |
 | Products, prices, stock, courses | `data/products.ts` (30 demo products) |
 | Categories | `data/categories.ts` |
@@ -60,7 +60,7 @@ npm run dev                  # http://localhost:3000
 | Testimonials and product reviews | `data/testimonials.ts` and `data/reviews.ts` (demo content) |
 | Blog posts | Add `.mdx` files to `content/blog/`, using the front matter of the existing posts as a template. |
 
-The current photos are neutral CC0 / public-domain stock placeholders (StockSnap and rawpixel, found through Openverse). Their sources are listed in `scripts/photo-manifest.json`. Replace them with Yaswa's own photography before launch.
+The current photos are neutral stock placeholders: high-resolution Pexels photos (Pexels license, free for commercial use) for the hero, banners, categories and main product shots, and CC0 photos (StockSnap and rawpixel, via Openverse) for the rest. Their sources are listed in `scripts/photo-manifest.json`. Replace them with Yaswa's own photography before launch.
 
 All pages read the catalogue through `lib/catalog.ts`. To move to Shopify, a CMS or a database later, re-implement the functions in that file; the rest of the site does not need to change.
 

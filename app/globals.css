@@ -457,11 +457,6 @@ html.js-motion #preloader [data-tagline] span {
   to { transform: translateY(0); }
 }
 
-/* Home: let the browser skip rendering of off-screen sections. */
-.home-cv > * {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 900px;
-}
 
 /* Star ratings: a repeated star mask; the fill layer is clipped to the score. */
 .stars {
